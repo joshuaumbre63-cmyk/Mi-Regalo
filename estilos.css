@@ -1,0 +1,527 @@
+/*=========================================
+    CONFIGURACIÓN GENERAL
+=========================================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    overflow:hidden;
+
+    background:#000;
+
+    width:100vw;
+
+    height:100vh;
+
+    font-family:Arial,sans-serif;
+
+}
+
+/*=========================================
+    UNIVERSO
+=========================================*/
+
+#universo{
+
+    position:relative;
+
+    width:100vw;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    background:
+    radial-gradient(circle at center,
+    #111 0%,
+    #050505 60%,
+    #000 100%);
+
+}
+
+/*=========================================
+    ESTRELLAS
+=========================================*/
+
+#estrellas{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.estrella{
+
+    position:absolute;
+
+    width:2px;
+
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+
+        0 0 8px white,
+
+        0 0 15px white;
+
+    animation:parpadear infinite ease-in-out;
+
+}
+
+@keyframes parpadear{
+
+    0%{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.6);
+
+    }
+
+    100%{
+
+        opacity:.2;
+
+        transform:scale(.8);
+
+    }
+
+}
+
+/*=========================================
+                LUNA
+=========================================*/
+
+#luna{
+
+    position:absolute;
+
+    top:60px;
+
+    right:80px;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+    #ffffff 0%,
+    #f2f2f2 55%,
+    #d7d7d7 100%);
+
+    box-shadow:
+
+        0 0 30px white,
+
+        0 0 60px rgba(255,255,255,.70),
+
+        0 0 120px rgba(255,255,255,.25);
+
+    animation:lunaRespira 6s ease-in-out infinite;
+
+}
+
+@keyframes lunaRespira{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+/*=========================================
+            PARTÍCULAS
+=========================================*/
+
+#particulas{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.particula{
+
+    position:absolute;
+
+    width:1px;
+
+    height:1px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.25;
+
+    box-shadow:
+
+        0 0 6px white,
+
+        0 0 12px white;
+
+    animation:brillar infinite ease-in-out;
+
+}
+
+@keyframes brillar{
+
+    0%{
+
+        opacity:.15;
+
+        transform:scale(.7);
+
+    }
+
+    50%{
+
+        opacity:.8;
+
+        transform:scale(1.4);
+
+    }
+
+    100%{
+
+        opacity:.15;
+
+        transform:scale(.7);
+
+    }
+
+}
+
+/*=========================================
+            CORAZONES
+=========================================*/
+
+/*=========================================
+            ANIMACIÓN
+=========================================*/
+
+/*=========================================
+        ESCENARIO DEL CORAZÓN
+=========================================*/
+
+#escenario-corazon{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    width:500px;
+
+    height:500px;
+
+    transform:translate(-50%,-50%);
+
+}
+
+/*======================================
+PARTÍCULAS DEL CORAZÓN
+======================================*/
+
+.punto{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#ff255f;
+
+    opacity:0;
+
+    transform:scale(0);
+
+    box-shadow:
+
+        0 0 8px #ff255f,
+
+        0 0 18px #ff255f,
+
+        0 0 35px rgba(255,50,100,.8);
+
+    transition:
+
+        left 3s ease,
+
+        top 3s ease,
+
+        transform .8s ease,
+
+        opacity .8s ease;
+
+}
+
+/*=========================================
+        ESCENARIO DEL CORAZÓN
+=========================================*/
+
+#escenario-corazon{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    width:520px;
+
+    height:520px;
+
+    transform:translate(-50%,-50%);
+
+    pointer-events:none;
+
+}
+
+/*=========================================
+        PARTÍCULAS DEL CORAZÓN
+=========================================*/
+
+.punto{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    border-radius:50%;
+
+    background:#ff295f;
+
+    opacity:0;
+
+    transform:scale(.2);
+
+    box-shadow:
+
+        0 0 8px #ff295f,
+
+        0 0 18px #ff295f,
+
+        0 0 30px rgba(255,70,120,.8);
+
+}
+
+/*=========================================
+            MENSAJE
+=========================================*/
+
+#mensaje{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:48px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    opacity:0;
+
+    text-shadow:
+
+        0 0 15px white,
+
+        0 0 35px #ff4d8d;
+
+    transition:1.5s;
+
+    pointer-events:none;
+
+}
+
+/*=========================================
+        EFECTO LATIDO
+=========================================*/
+
+@keyframes latido{
+
+    0%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+    25%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.03);
+
+    }
+
+    50%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.08);
+
+    }
+
+    75%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1.03);
+
+    }
+
+    100%{
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+}
+
+/*=========================================
+        APARICIÓN DEL MENSAJE
+=========================================*/
+
+#mensaje{
+
+    animation:aparecerMensaje 3s ease;
+
+}
+
+@keyframes aparecerMensaje{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        translate(-50%,-50%)
+        scale(.7);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+        translate(-50%,-50%)
+        scale(1);
+
+    }
+
+}
+
+/*=========================================
+        ESTRELLA FUGAZ
+=========================================*/
+
+#estrella-fugaz{
+
+    position:absolute;
+
+    width:4px;
+
+    height:4px;
+
+    border-radius:50%;
+
+    background:white;
+
+    box-shadow:
+
+        0 0 12px white,
+
+        0 0 35px white,
+
+        0 0 70px white;
+
+    opacity:0;
+
+}
+
+/*=========================================
+    BRILLO DEL CORAZÓN
+=========================================*/
+
+@keyframes brilloCorazon{
+
+    0%{
+
+        filter:
+        brightness(1);
+
+    }
+
+    50%{
+
+        filter:
+        brightness(1.6);
+
+    }
+
+    100%{
+
+        filter:
+        brightness(1);
+
+    }
+
+}
